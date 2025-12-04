@@ -1,0 +1,9 @@
+project:
+  output-dir: _docs
+
+website:
+  title: "fastshell"
+  site-url: "https://AnswerDotAI.github.io/fastshell"
+  description: "A fun mini shellsage clone"
+  repo-branch: main
+  repo-url: "https://github.com/AnswerDotAI/fastshell"
