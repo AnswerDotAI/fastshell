@@ -27,4 +27,4 @@ def main(query:str): # Query to give to the AI
     c = Chat('claude-sonnet-4-5-20250929')
     prompt = fmt_prompt(query)
     res = c(prompt)
-    return res.choices[0].message.content
+    print(res.choices[0].message.content)
