@@ -5,4 +5,6 @@ d = { 'settings': { 'branch': 'main',
                 'doc_host': 'https://AnswerDotAI.github.io',
                 'git_url': 'https://github.com/AnswerDotAI/fastshell',
                 'lib_path': 'fastshell'},
-  'syms': {'fastshell.core': {'fastshell.core.foo': ('core.html#foo', 'fastshell/core.py')}}}
+  'syms': { 'fastshell.core': { 'fastshell.core.fmt_prompt': ('core.html#fmt_prompt', 'fastshell/core.py'),
+                                'fastshell.core.main': ('core.html#main', 'fastshell/core.py'),
+                                'fastshell.core.tmux_hist': ('core.html#tmux_hist', 'fastshell/core.py')}}}
