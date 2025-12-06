@@ -7,4 +7,5 @@ d = { 'settings': { 'branch': 'main',
                 'lib_path': 'fastshell'},
   'syms': { 'fastshell.core': { 'fastshell.core.fmt_prompt': ('core.html#fmt_prompt', 'fastshell/core.py'),
                                 'fastshell.core.main': ('core.html#main', 'fastshell/core.py'),
+                                'fastshell.core.safe_create': ('core.html#safe_create', 'fastshell/core.py'),
                                 'fastshell.core.tmux_hist': ('core.html#tmux_hist', 'fastshell/core.py')}}}
