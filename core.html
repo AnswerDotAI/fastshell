@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Fill in a module description here">
+
+<title>core – fastshell</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-000f0825b9c55ed21d14970d810c14a9.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="core – fastshell">
+<meta property="og:description" content="Fill in a module description here">
+<meta property="og:site_name" content="fastshell">
+<meta name="twitter:title" content="core – fastshell">
+<meta name="twitter:description" content="Fill in a module description here">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">fastshell</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./core.html">core</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">fastshell</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./core.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">core</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./core_dup1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">core</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#tmux_hist" id="toc-tmux_hist" class="nav-link active" data-scroll-target="#tmux_hist">tmux_hist</a></li>
+  <li><a href="#fmt_prompt" id="toc-fmt_prompt" class="nav-link" data-scroll-target="#fmt_prompt">fmt_prompt</a></li>
+  <li><a href="#safe_create" id="toc-safe_create" class="nav-link" data-scroll-target="#safe_create">safe_create</a></li>
+  <li><a href="#main" id="toc-main" class="nav-link" data-scroll-target="#main">main</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/AnswerDotAI/fastshell/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div><div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="core.html.md"><i class="bi bi-file-code"></i>CommonMark</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">core</h1>
+</div>
+
+<div>
+  <div class="description">
+    Fill in a module description here
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- WARNING: THIS FILE WAS AUTOGENERATED! DO NOT EDIT! -->
+<div id="731b90b8" class="cell" data-time_run="2025-12-04T19:12:15.687541+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> Chat(<span class="st">'claude-sonnet-4-5-20250929'</span>)<span class="op">;</span> c</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>&lt;lisette.core.Chat at 0x73824a603ce0&gt;</code></pre>
+</div>
+</div>
+<div id="47b11502" class="cell" data-time_run="2025-12-04T19:12:16.960841+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>c(<span class="st">'hi'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="1">
+<p>Hello! How can I help you today?</p>
+<details>
+<ul>
+<li>id: <code>chatcmpl-14c47139-eb04-4931-8761-57aafdd9ec8a</code></li>
+<li>model: <code>claude-sonnet-4-5-20250929</code></li>
+<li>finish_reason: <code>stop</code></li>
+<li>usage: <code>Usage(completion_tokens=12, prompt_tokens=8, total_tokens=20, completion_tokens_details=None, prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=None, cached_tokens=0, text_tokens=None, image_tokens=None, cache_creation_tokens=0, cache_creation_token_details=CacheCreationTokenDetails(ephemeral_5m_input_tokens=0, ephemeral_1h_input_tokens=0)), cache_creation_input_tokens=0, cache_read_input_tokens=0)</code></li>
+</ul>
+</details>
+</div>
+</div>
+<div id="3978fb93" class="cell" data-time_run="2025-12-04T19:12:38.592640+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>c(<span class="st">'How do I list the files in my directory?'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="1">
+<p>The command depends on your operating system:</p>
+<p><strong>Windows (Command Prompt or PowerShell):</strong></p>
+<pre><code>dir</code></pre>
+<p><strong>Mac/Linux (Terminal):</strong></p>
+<pre><code>ls</code></pre>
+<p><strong>For more details:</strong> - Windows: <code>dir /p</code> (pauses after each screen) - Mac/Linux: <code>ls -la</code> (shows hidden files and detailed info)</p>
+<p>Are you using Windows, Mac, or Linux?</p>
+<details>
+<ul>
+<li>id: <code>chatcmpl-8dc9041a-a8a9-460e-8b72-c74ef0ac634f</code></li>
+<li>model: <code>claude-sonnet-4-5-20250929</code></li>
+<li>finish_reason: <code>stop</code></li>
+<li>usage: <code>Usage(completion_tokens=97, prompt_tokens=33, total_tokens=130, completion_tokens_details=None, prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=None, cached_tokens=0, text_tokens=None, image_tokens=None, cache_creation_tokens=0, cache_creation_token_details=CacheCreationTokenDetails(ephemeral_5m_input_tokens=0, ephemeral_1h_input_tokens=0)), cache_creation_input_tokens=0, cache_read_input_tokens=0)</code></li>
+</ul>
+</details>
+</div>
+</div>
+<div id="950744c0" class="cell" data-time_run="2025-12-04T19:13:27.093370+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>c.print_hist()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{'role': 'user', 'content': 'hi'}
+
+Message(content='Hello! How can I help you today?', role='assistant', tool_calls=None, function_call=None, provider_specific_fields={'citations': None, 'thinking_blocks': None})
+
+{'role': 'user', 'content': 'How do I list the files in my directory?'}
+
+Message(content='The command depends on your operating system:\n\n**Windows (Command Prompt or PowerShell):**\n```\ndir\n```\n\n**Mac/Linux (Terminal):**\n```\nls\n```\n\n**For more details:**\n- Windows: `dir /p` (pauses after each screen)\n- Mac/Linux: `ls -la` (shows hidden files and detailed info)\n\nAre you using Windows, Mac, or Linux?', role='assistant', tool_calls=None, function_call=None, provider_specific_fields={'citations': None, 'thinking_blocks': None})
+</code></pre>
+</div>
+</div>
+<p>Hi, solve it. Today we want to make a fun AI terminal assistant library and CLI. The way that I want it to work is to use the popular bash tool tmux to provide an AI with the user’s current shell session so that they can see things like error messages or outputs of files to give better context-aware answers. So, what I want to help with right now is how can I easily get the output of a user’s TMAX session? I know that there is a capture pane command available in TMux. What do I need to do?</p>
+<section id="reply" class="level5">
+<h5 class="anchored" data-anchor-id="reply">🤖Reply🤖<!-- SOLVEIT_SEPARATOR_7f3a9b2c --></h5>
+<p>🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠🧠</p>
+<p>Hi! What a cool project idea — an AI assistant that can see your terminal context would be super helpful!</p>
+<p>You’re on the right track with <code>capture-pane</code>. The key is the <code>-p</code> flag, which prints the captured content to stdout instead of to a tmux buffer. Try this in a terminal where you have tmux running:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">tmux</span> capture-pane <span class="at">-p</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This will print the visible contents of your current pane. Give that a try and let me know what you get!</p>
+<p>Once you’ve got that working, there are some useful options we can explore — like capturing scrollback history, or targeting a specific pane/session. But let’s make sure the basics work for you first.</p>
+<p>Are you already inside a tmux session, or are you running this from outside tmux?</p>
+<div id="0e25d12e" class="cell" data-time_run="2025-12-04T19:16:06.714541+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>tmux capture<span class="op">-</span>pane <span class="op">-</span>p</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>branch = main # Automatically inferred from git
+user = AnswerDotAI # Automatically inferred from git
+author = Solveit # Automatically inferred from git
+author_email = nobody@fast.ai # Automatically inferred from git
+description = A fun mini shellsage clone # Automatically inferred from git
+settings.ini created.
+
+pandoc -o README.md
+  to: &gt;-
+    commonmark+autolink_bare_uris+emoji+footnotes+gfm_auto_identifiers+pipe_tables+strikeout+task_lists+tex_math
+_dollars
+  output-file: index.html
+  standalone: true
+  default-image-extension: png
+  variables: {}
+
+metadata
+  description: A fun mini shellsage clone
+  title: fastshell
+
+Output created: _docs/README.md
+
+solveit@33325ac2bab6:~/projs/fastshell$
+solveit@33325ac2bab6:~/projs/fastshell$ ls
+LICENSE  MANIFEST.in  README.md  _proc  fastshell  nbs  pyproject.toml  settings.ini  setup.py
+solveit@33325ac2bab6:~/projs/fastshell$ ls nbs
+00_core.ipynb  _quarto.yml  index.ipynb  nbdev.yml  styles.css
+solveit@33325ac2bab6:~/projs/fastshell$</code></pre>
+</div>
+</div>
+<div id="a46a48cf" class="cell" data-time_run="2025-12-04T19:16:49.018563+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>tmux capture<span class="op">-</span>pane <span class="op">-</span>p <span class="op">-</span>S <span class="op">-</span><span class="dv">5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>solveit@33325ac2bab6:~/projs/fastshell$ nbdev_new
+/usr/local/lib/python3.12/site-packages/ghapi/core.py:114: UserWarning: Neither GITHUB_TOKEN nor GITHUB_JWT_TOKE
+N found: running as unauthenticated
+  else: warn('Neither GITHUB_TOKEN nor GITHUB_JWT_TOKEN found: running as unauthenticated')
+repo = fastshell # Automatically inferred from git
+branch = main # Automatically inferred from git
+user = AnswerDotAI # Automatically inferred from git
+author = Solveit # Automatically inferred from git
+author_email = nobody@fast.ai # Automatically inferred from git
+description = A fun mini shellsage clone # Automatically inferred from git
+settings.ini created.
+
+pandoc -o README.md
+  to: &gt;-
+    commonmark+autolink_bare_uris+emoji+footnotes+gfm_auto_identifiers+pipe_tables+strikeout+task_lists+tex_math
+_dollars
+  output-file: index.html
+  standalone: true
+  default-image-extension: png
+  variables: {}
+
+metadata
+  description: A fun mini shellsage clone
+  title: fastshell
+
+Output created: _docs/README.md
+
+solveit@33325ac2bab6:~/projs/fastshell$
+solveit@33325ac2bab6:~/projs/fastshell$ ls
+LICENSE  MANIFEST.in  README.md  _proc  fastshell  nbs  pyproject.toml  settings.ini  setup.py
+solveit@33325ac2bab6:~/projs/fastshell$ ls nbs
+00_core.ipynb  _quarto.yml  index.ipynb  nbdev.yml  styles.css
+solveit@33325ac2bab6:~/projs/fastshell$</code></pre>
+</div>
+</div>
+<div id="6c1f18e8" class="cell" data-time_run="2025-12-04T19:18:23.172371+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>shell(<span class="st">'tmux capture-pane -p -S -5'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>solveit@33325ac2bab6:~/projs/fastshell$ nbdev_new
+/usr/local/lib/python3.12/site-packages/ghapi/core.py:114: UserWarning: Neither GITHUB_TOKEN nor GITHUB_JWT_TOKE
+N found: running as unauthenticated
+  else: warn('Neither GITHUB_TOKEN nor GITHUB_JWT_TOKEN found: running as unauthenticated')
+repo = fastshell # Automatically inferred from git
+branch = main # Automatically inferred from git
+user = AnswerDotAI # Automatically inferred from git
+author = Solveit # Automatically inferred from git
+author_email = nobody@fast.ai # Automatically inferred from git
+description = A fun mini shellsage clone # Automatically inferred from git
+settings.ini created.
+
+pandoc -o README.md
+  to: &gt;-
+    commonmark+autolink_bare_uris+emoji+footnotes+gfm_auto_identifiers+pipe_tables+strikeout+task_lists+tex_math
+_dollars
+  output-file: index.html
+  standalone: true
+  default-image-extension: png
+  variables: {}
+
+metadata
+  description: A fun mini shellsage clone
+  title: fastshell
+
+Output created: _docs/README.md
+
+solveit@33325ac2bab6:~/projs/fastshell$
+solveit@33325ac2bab6:~/projs/fastshell$ ls
+LICENSE  MANIFEST.in  README.md  _proc  fastshell  nbs  pyproject.toml  settings.ini  setup.py
+solveit@33325ac2bab6:~/projs/fastshell$ ls nbs
+00_core.ipynb  _quarto.yml  index.ipynb  nbdev.yml  styles.css
+solveit@33325ac2bab6:~/projs/fastshell$</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>CompletedProcess(args='tmux capture-pane -p -S -5', returncode=0)</code></pre>
+</div>
+</div>
+<div id="b218d511" class="cell" data-time_run="2025-12-04T19:23:00.829363+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>shell??</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display cell-output-markdown">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> shell(<span class="op">*</span>args, <span class="op">**</span>kwargs):</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"Shortcut for `subprocess.run(shell=True)`"</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="im">import</span> subprocess</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> subprocess.run(<span class="op">*</span>args, shell<span class="op">=</span><span class="va">True</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>File:</strong> <code>~/.local/lib/python3.12/site-packages/fastcore/xtras.py</code></p>
+</div>
+</div>
+<hr>
+<p><a href="https://github.com/AnswerDotAI/fastshell/blob/main/fastshell/core.py#L15" target="_blank" style="float:right; font-size:smaller">source</a></p>
+</section>
+<section id="tmux_hist" class="level3">
+<h3 class="anchored" data-anchor-id="tmux_hist">tmux_hist</h3>
+<blockquote class="blockquote">
+<pre><code> tmux_hist (n=0)</code></pre>
+</blockquote>
+<div id="1f458749" class="cell" data-time_run="2025-12-04T19:24:44.023345+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tmux_hist())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>branch = main # Automatically inferred from git
+user = AnswerDotAI # Automatically inferred from git
+author = Solveit # Automatically inferred from git
+author_email = nobody@fast.ai # Automatically inferred from git
+description = A fun mini shellsage clone # Automatically inferred from git
+settings.ini created.
+
+pandoc -o README.md
+  to: &gt;-
+    commonmark+autolink_bare_uris+emoji+footnotes+gfm_auto_identifiers+pipe_tables+strikeout+task_lists+tex_math
+_dollars
+  output-file: index.html
+  standalone: true
+  default-image-extension: png
+  variables: {}
+
+metadata
+  description: A fun mini shellsage clone
+  title: fastshell
+
+Output created: _docs/README.md
+
+solveit@33325ac2bab6:~/projs/fastshell$
+solveit@33325ac2bab6:~/projs/fastshell$ ls
+LICENSE  MANIFEST.in  README.md  _proc  fastshell  nbs  pyproject.toml  settings.ini  setup.py
+solveit@33325ac2bab6:~/projs/fastshell$ ls nbs
+00_core.ipynb  _quarto.yml  index.ipynb  nbdev.yml  styles.css
+solveit@33325ac2bab6:~/projs/fastshell$
+</code></pre>
+</div>
+</div>
+<div id="8f31a631" class="cell" data-time_run="2025-12-04T19:26:55.959729+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> <span class="ss">f'&lt;terminal_history&gt;</span><span class="ch">\n</span><span class="sc">{</span>tmux_hist()<span class="sc">}</span><span class="ch">\n</span><span class="ss">&lt;/terminal_history&gt;'</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>q <span class="op">+=</span> <span class="st">'</span><span class="ch">\n</span><span class="st">&lt;user_query&gt;Please tell me what you see&lt;/user_query&gt;'</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(q)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;terminal_history&gt;
+branch = main # Automatically inferred from git
+user = AnswerDotAI # Automatically inferred from git
+author = Solveit # Automatically inferred from git
+author_email = nobody@fast.ai # Automatically inferred from git
+description = A fun mini shellsage clone # Automatically inferred from git
+settings.ini created.
+
+pandoc -o README.md
+  to: &gt;-
+    commonmark+autolink_bare_uris+emoji+footnotes+gfm_auto_identifiers+pipe_tables+strikeout+task_lists+tex_math
+_dollars
+  output-file: index.html
+  standalone: true
+  default-image-extension: png
+  variables: {}
+
+metadata
+  description: A fun mini shellsage clone
+  title: fastshell
+
+Output created: _docs/README.md
+
+solveit@33325ac2bab6:~/projs/fastshell$
+solveit@33325ac2bab6:~/projs/fastshell$ ls
+LICENSE  MANIFEST.in  README.md  _proc  fastshell  nbs  pyproject.toml  settings.ini  setup.py
+solveit@33325ac2bab6:~/projs/fastshell$ ls nbs
+00_core.ipynb  _quarto.yml  index.ipynb  nbdev.yml  styles.css
+solveit@33325ac2bab6:~/projs/fastshell$
+
+&lt;/terminal_history&gt;
+&lt;user_query&gt;Please tell me what you see&lt;/user_query&gt;</code></pre>
+</div>
+</div>
+<div id="4c65001d" class="cell" data-time_run="2025-12-04T19:28:21.018856+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>c(q)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="1">
+<p>I can see you’re working on a project called <strong>fastshell</strong> (described as “A fun mini shellsage clone”) in a Linux environment. Here’s what I observe:</p>
+<p><strong>Project Structure:</strong> - <code>nbs/</code> - Contains Jupyter notebooks (00_core.ipynb, index.ipynb) and Quarto configuration - <code>fastshell/</code> - Likely your main Python package directory - <code>_proc/</code> - Probably processed/generated files - Standard Python project files: <code>setup.py</code>, <code>pyproject.toml</code>, <code>MANIFEST.in</code> - <code>settings.ini</code> - Just created, contains project metadata - <code>README.md</code> - Generated from a notebook using pandoc</p>
+<p><strong>Key Details:</strong> - Git branch: <a href="https://AnswerDotAI.github.io/fastshell/core.html#main"><code>main</code></a> - User/Org: <code>AnswerDotAI</code> - Author: <code>Solveit</code> - Using <strong>nbdev</strong> (a system for developing Python libraries in Jupyter notebooks) - The pandoc output shows it’s converting to CommonMark with various extensions</p>
+<p><strong>Environment:</strong> - You’re user <code>solveit</code> on host <code>33325ac2bab6</code> (looks like a Docker container) - Working directory: <code>~/projs/fastshell</code></p>
+<p>This looks like you’re setting up a new nbdev-based Python project! Are you building a shell assistant tool?</p>
+<details>
+<ul>
+<li>id: <code>chatcmpl-1a8177d0-51ce-4939-84da-8128f83f6dc7</code></li>
+<li>model: <code>claude-sonnet-4-5-20250929</code></li>
+<li>finish_reason: <code>stop</code></li>
+<li>usage: <code>Usage(completion_tokens=306, prompt_tokens=510, total_tokens=816, completion_tokens_details=None, prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=None, cached_tokens=0, text_tokens=None, image_tokens=None, cache_creation_tokens=0, cache_creation_token_details=CacheCreationTokenDetails(ephemeral_5m_input_tokens=0, ephemeral_1h_input_tokens=0)), cache_creation_input_tokens=0, cache_read_input_tokens=0)</code></li>
+</ul>
+</details>
+</div>
+</div>
+<div id="54f9fdaa" class="cell" data-time_run="2025-12-04T19:30:00.005011+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> <span class="ss">f'&lt;terminal_history&gt;</span><span class="ch">\n</span><span class="sc">{</span>tmux_hist()<span class="sc">}</span><span class="ch">\n</span><span class="ss">&lt;/terminal_history&gt;'</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>q <span class="op">+=</span> <span class="st">'</span><span class="ch">\n</span><span class="st">&lt;user_query&gt;How do I get out of here?&lt;/user_query&gt;'</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(q)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;terminal_history&gt;
+[DEFAULT]
+# All sections below are required unless otherwise specified.
+# See https://github.com/AnswerDotAI/nbdev/blob/main/settings.ini for examples.
+
+### Python library ###
+repo = fastshell
+lib_name = %(repo)s
+version = 0.0.1
+min_python = 3.9
+license = apache2
+black_formatting = False
+
+### nbdev ###
+doc_path = _docs
+lib_path = fastshell
+nbs_path = nbs
+recursive = True
+tst_flags = notest
+put_version_in_init = True
+update_pyproject = True
+
+### Docs ###
+branch = main
+custom_sidebar = False
+doc_host = https://%(user)s.github.io
+doc_baseurl = /%(repo)s
+git_url = https://github.com/%(user)s/%(repo)s
+"settings.ini" [noeol] 46L, 1001B                                                             1,1           Top
+
+&lt;/terminal_history&gt;
+&lt;user_query&gt;How do I get out of here?&lt;/user_query&gt;</code></pre>
+</div>
+</div>
+<div id="b6531fa3" class="cell" data-time_run="2025-12-04T19:30:30.021897+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>c(q)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="1">
+<p>You’re in a text editor (looks like <strong>vim</strong> or <strong>vi</strong>). To exit:</p>
+<p><strong>If you haven’t made changes or want to quit without saving:</strong></p>
+<pre><code>:q</code></pre>
+<p>(press Escape first, then type <code>:q</code> and press Enter)</p>
+<p><strong>If you made changes and want to save and quit:</strong></p>
+<pre><code>:wq</code></pre>
+<p><strong>If you made changes but want to quit without saving:</strong></p>
+<pre><code>:q!</code></pre>
+<p><strong>Quick steps:</strong> 1. Press <code>Esc</code> key 2. Type <code>:q</code> 3. Press <code>Enter</code></p>
+<p>If that doesn’t work, you might be in <code>nano</code> or another editor - let me know what happens!</p>
+<details>
+<ul>
+<li>id: <code>chatcmpl-2eb9d8ac-1f9c-4818-bd2f-433e69c6686a</code></li>
+<li>model: <code>claude-sonnet-4-5-20250929</code></li>
+<li>finish_reason: <code>stop</code></li>
+<li>usage: <code>Usage(completion_tokens=159, prompt_tokens=1089, total_tokens=1248, completion_tokens_details=None, prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=None, cached_tokens=0, text_tokens=None, image_tokens=None, cache_creation_tokens=0, cache_creation_token_details=CacheCreationTokenDetails(ephemeral_5m_input_tokens=0, ephemeral_1h_input_tokens=0)), cache_creation_input_tokens=0, cache_read_input_tokens=0)</code></li>
+</ul>
+</details>
+</div>
+</div>
+<div id="f9ffa076" class="cell" data-time_run="2025-12-04T19:32:35.945202+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="op">!</span>tmux capture<span class="op">-</span>pane <span class="op">--</span>h</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>command capture-pane: invalid flag --</code></pre>
+</div>
+</div>
+<p>How do I get the list of flags for capture pane?</p>
+<section id="reply-1" class="level5">
+<h5 class="anchored" data-anchor-id="reply-1">🤖Reply🤖<!-- SOLVEIT_SEPARATOR_7f3a9b2c --></h5>
+<p>To get the list of flags for <code>capture-pane</code>, use:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="ex">tmux</span> capture-pane <span class="at">-h</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>or check the tmux manual:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">man</span> tmux</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Then search for “capture-pane” by typing <code>/capture-pane</code> and pressing Enter.</p>
+<p>Try the <code>-h</code> flag first — that should give you a quick overview of the available options!</p>
+<hr>
+<p><a href="https://github.com/AnswerDotAI/fastshell/blob/main/fastshell/core.py#L20" target="_blank" style="float:right; font-size:smaller">source</a></p>
+</section>
+</section>
+<section id="fmt_prompt" class="level3">
+<h3 class="anchored" data-anchor-id="fmt_prompt">fmt_prompt</h3>
+<blockquote class="blockquote">
+<pre><code> fmt_prompt (q)</code></pre>
+</blockquote>
+<div id="d09552c1" class="cell" data-time_run="2025-12-04T19:47:24.984826+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> c(<span class="st">'hi'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="759f9f61" class="cell" data-time_run="2025-12-04T19:47:39.933218+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>r.choices[<span class="dv">0</span>].message.content</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>'Hello again! How can I help you?'</code></pre>
+</div>
+</div>
+<div id="a697c878" class="cell" data-time_run="2025-12-04T19:49:44.983372+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="at">@call_parse</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main(query:<span class="bu">str</span>): <span class="co"># Query to give to the AI</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> Chat(<span class="st">'claude-sonnet-4-5-20250929'</span>)</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>    prompt <span class="op">=</span> fmt_prompt(query)</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>    res <span class="op">=</span> c(prompt)</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(res.choices[<span class="dv">0</span>].message.content)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="86a8c528" class="cell" data-time_run="2025-12-04T19:50:55.156782+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>main(<span class="st">'Hi, what can you see?'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>'Based on the terminal history, I can see:\n\n1. **Project Context**: You\'re working on a project called "fastshell" - described as "A fun mini shellsage clone"\n\n2. **Location**: You\'re in the directory `~/projs/fastshell` on a system with hostname `33325ac2bab6` (likely a Docker container)\n\n3. **Project Structure**: This appears to be an `nbdev` project (a literate programming framework for Python) with:\n   - Standard Python package files (LICENSE, MANIFEST.in, README.md, setup.py, pyproject.toml)\n   - A `fastshell` package directory\n   - A `nbs` directory containing Jupyter notebooks (00_core.ipynb, index.ipynb)\n   - Configuration files (settings.ini, _quarto.yml, nbdev.yml)\n\n4. **Recent Actions**:\n   - Created/configured `settings.ini`\n   - Ran pandoc to generate documentation (README.md)\n   - Listed directory contents\n   - Attempted to open vim and check the man page for tmux (which isn\'t installed)\n   - Typed "this is the first pane" (possibly testing something or accidentally typed)\n\n5. **Environment**: You\'re in a minimal environment (bash shell, no `man` command available), likely a Docker container\n\nIs there something specific you\'d like help with regarding your fastshell project?'</code></pre>
+</div>
+</div>
+<div id="9b763257" class="cell" data-time_run="2025-12-04T20:13:01.244016+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(view(<span class="st">'_quarto.yml'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>project:
+  type: website
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    keep-md: true
+  commonmark: default
+
+website:
+  twitter-card: true
+  open-graph: true
+  repo-actions: [issue]
+  navbar:
+    background: primary
+    search: true
+  sidebar:
+    style: floating
+
+metadata-files: [nbdev.yml, sidebar.yml]</code></pre>
+</div>
+</div>
+<div id="10a8a444" class="cell" data-time_run="2025-12-04T20:13:35.886008+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>create(<span class="st">'tmp.txt'</span>, <span class="st">'hello_world!'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>'Created file tmp.txt.'</code></pre>
+</div>
+</div>
+<div id="fec588f0" class="cell" data-time_run="2025-12-04T20:13:54.934855+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(view(<span class="st">'.'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Directory contents of /app/data/projs/fastshell/nbs:
+/app/data/projs/fastshell/nbs/00_core_dup1.ipynb
+/app/data/projs/fastshell/nbs/styles.css
+/app/data/projs/fastshell/nbs/tmp.txt
+/app/data/projs/fastshell/nbs/_quarto.yml
+/app/data/projs/fastshell/nbs/00_core.ipynb
+/app/data/projs/fastshell/nbs/index.ipynb
+/app/data/projs/fastshell/nbs/nbdev.yml</code></pre>
+</div>
+</div>
+<div id="15f757d5" class="cell" data-time_run="2025-12-04T20:14:04.832896+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(view(<span class="st">'tmp.txt'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>hello_world!</code></pre>
+</div>
+</div>
+<div id="5399f23d" class="cell" data-time_run="2025-12-04T20:17:55.537414+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>view??</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display cell-output-markdown">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> view(</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>    path:<span class="bu">str</span>, <span class="co"># Path to directory or file to view</span></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>    view_range:<span class="bu">tuple</span>[<span class="bu">int</span>,<span class="bu">int</span>]<span class="op">=</span><span class="va">None</span>, <span class="co"># Optional 1-indexed (start, end) line range for files, end=-1 for EOF</span></span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>    nums:<span class="bu">bool</span><span class="op">=</span><span class="va">False</span> <span class="co"># Whether to show line numbers</span></span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>):</span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">'View directory or file contents with optional line range and numbers'</span></span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a>        p <span class="op">=</span> Path(path).expanduser().resolve()</span>
+<span id="cb51-9"><a href="#cb51-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> p.exists(): <span class="cf">return</span> <span class="ss">f'Error: File not found: </span><span class="sc">{</span>p<span class="sc">}</span><span class="ss">'</span></span>
+<span id="cb51-10"><a href="#cb51-10" aria-hidden="true" tabindex="-1"></a>        header <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb51-11"><a href="#cb51-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> p.is_dir():</span>
+<span id="cb51-12"><a href="#cb51-12" aria-hidden="true" tabindex="-1"></a>            files <span class="op">=</span> [<span class="bu">str</span>(f) <span class="cf">for</span> f <span class="kw">in</span> p.glob(<span class="st">'**/*'</span>) </span>
+<span id="cb51-13"><a href="#cb51-13" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">if</span> <span class="kw">not</span> <span class="bu">any</span>(part.startswith(<span class="st">'.'</span>) <span class="cf">for</span> part <span class="kw">in</span> f.relative_to(p).parts)]</span>
+<span id="cb51-14"><a href="#cb51-14" aria-hidden="true" tabindex="-1"></a>            lines <span class="op">=</span> files</span>
+<span id="cb51-15"><a href="#cb51-15" aria-hidden="true" tabindex="-1"></a>            header <span class="op">=</span> <span class="ss">f'Directory contents of </span><span class="sc">{</span>p<span class="sc">}</span><span class="ss">:'</span></span>
+<span id="cb51-16"><a href="#cb51-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>: lines <span class="op">=</span> p.read_text().splitlines()</span>
+<span id="cb51-17"><a href="#cb51-17" aria-hidden="true" tabindex="-1"></a>        s, e <span class="op">=</span> <span class="dv">1</span>, <span class="bu">len</span>(lines)</span>
+<span id="cb51-18"><a href="#cb51-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> view_range:</span>
+<span id="cb51-19"><a href="#cb51-19" aria-hidden="true" tabindex="-1"></a>            s,e <span class="op">=</span> view_range</span>
+<span id="cb51-20"><a href="#cb51-20" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> (<span class="dv">1</span><span class="op">&lt;=</span>s<span class="op">&lt;=</span><span class="bu">len</span>(lines)): <span class="cf">return</span> <span class="ss">f'Error: Invalid start line </span><span class="sc">{</span>s<span class="sc">}</span><span class="ss">'</span></span>
+<span id="cb51-21"><a href="#cb51-21" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> e<span class="op">!=-</span><span class="dv">1</span> <span class="kw">and</span> <span class="kw">not</span> (s<span class="op">&lt;=</span>e<span class="op">&lt;=</span> <span class="bu">len</span>(lines)): <span class="cf">return</span> <span class="ss">f'Error: Invalid end line </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">'</span></span>
+<span id="cb51-22"><a href="#cb51-22" aria-hidden="true" tabindex="-1"></a>            lines <span class="op">=</span> lines[s<span class="op">-</span><span class="dv">1</span>:<span class="va">None</span> <span class="cf">if</span> e<span class="op">==-</span><span class="dv">1</span> <span class="cf">else</span> e]</span>
+<span id="cb51-23"><a href="#cb51-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> nums: lines <span class="op">=</span> [<span class="ss">f'</span><span class="sc">{</span>i<span class="op">+</span>s<span class="sc">:6d}</span><span class="ss"> │ </span><span class="sc">{</span>l<span class="sc">}</span><span class="ss">'</span> <span class="cf">for</span> i, l <span class="kw">in</span> <span class="bu">enumerate</span>(lines)]</span>
+<span id="cb51-24"><a href="#cb51-24" aria-hidden="true" tabindex="-1"></a>        content <span class="op">=</span> <span class="st">'</span><span class="ch">\n</span><span class="st">'</span>.join(lines)</span>
+<span id="cb51-25"><a href="#cb51-25" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="ss">f'</span><span class="sc">{</span>header<span class="sc">}</span><span class="ch">\n</span><span class="sc">{</span>content<span class="sc">}</span><span class="ss">'</span> <span class="cf">if</span> header <span class="cf">else</span> content</span>
+<span id="cb51-26"><a href="#cb51-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e: <span class="cf">return</span> <span class="ss">f'Error viewing: </span><span class="sc">{</span><span class="bu">str</span>(e)<span class="sc">}</span><span class="ss">'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>File:</strong> <code>~/.local/lib/python3.12/site-packages/fastcore/tools.py</code></p>
+</div>
+</div>
+<div id="c03d171a" class="cell" data-time_run="2025-12-04T20:18:08.396413+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>create??</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display cell-output-markdown">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> create(</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>    path: <span class="bu">str</span>, <span class="co"># Path where the new file should be created</span></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>    file_text: <span class="bu">str</span>, <span class="co"># Content to write to the file</span></span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>    overwrite:<span class="bu">bool</span><span class="op">=</span><span class="va">False</span> <span class="co"># Whether to overwrite existing files</span></span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">str</span>:</span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">'Creates a new file with the given content at the specified path'</span></span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a>        p <span class="op">=</span> Path(path)</span>
+<span id="cb53-9"><a href="#cb53-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> p.exists():</span>
+<span id="cb53-10"><a href="#cb53-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> overwrite: <span class="cf">return</span> <span class="ss">f'Error: File already exists: </span><span class="sc">{</span>p<span class="sc">}</span><span class="ss">'</span></span>
+<span id="cb53-11"><a href="#cb53-11" aria-hidden="true" tabindex="-1"></a>        p.parent.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb53-12"><a href="#cb53-12" aria-hidden="true" tabindex="-1"></a>        p.write_text(file_text)</span>
+<span id="cb53-13"><a href="#cb53-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="ss">f'Created file </span><span class="sc">{</span>p<span class="sc">}</span><span class="ss">.'</span></span>
+<span id="cb53-14"><a href="#cb53-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e: <span class="cf">return</span> <span class="ss">f'Error creating file: </span><span class="sc">{</span><span class="bu">str</span>(e)<span class="sc">}</span><span class="ss">'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>File:</strong> <code>~/.local/lib/python3.12/site-packages/fastcore/tools.py</code></p>
+</div>
+</div>
+<div id="171e3a86" class="cell" data-time_run="2025-12-04T20:14:46.149890+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> Chat(<span class="st">'claude-sonnet-4-5-20250929'</span>, tools<span class="op">=</span>[create, view])<span class="op">;</span> c</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>&lt;lisette.core.Chat at 0x74a485228560&gt;</code></pre>
+</div>
+</div>
+<div id="35b4e81e" class="cell" data-time_run="2025-12-04T20:15:16.267142+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>c(<span class="st">'Please view the current directory and tell me what you see'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="1">
+<p>I can see the current directory is <code>/app/data/projs/fastshell/nbs/</code> and it contains the following files:</p>
+<ol type="1">
+<li><strong>00_core_dup1.ipynb</strong> - A Jupyter notebook (appears to be a duplicate of the core notebook)</li>
+<li><strong>styles.css</strong> - A CSS stylesheet file</li>
+<li><strong>tmp.txt</strong> - A temporary text file</li>
+<li>**_quarto.yml** - Quarto configuration file</li>
+<li><strong>00_core.ipynb</strong> - A Jupyter notebook (core module)</li>
+<li><strong>index.ipynb</strong> - A Jupyter notebook (likely the index/home page)</li>
+<li><strong>nbdev.yml</strong> - nbdev configuration file</li>
+</ol>
+<p>This appears to be a project directory for a Python package called “fastshell” that uses <strong>nbdev</strong> (a literate programming framework) and <strong>Quarto</strong> for documentation. The notebooks are likely used to generate both the Python code and documentation for the project.</p>
+<details>
+<ul>
+<li>id: <code>chatcmpl-e97000b8-5fdf-4365-9774-4ff610db6f7a</code></li>
+<li>model: <code>claude-sonnet-4-5-20250929</code></li>
+<li>finish_reason: <code>stop</code></li>
+<li>usage: <code>Usage(completion_tokens=220, prompt_tokens=1067, total_tokens=1287, completion_tokens_details=None, prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=None, cached_tokens=0, text_tokens=None, image_tokens=None, cache_creation_tokens=0, cache_creation_token_details=CacheCreationTokenDetails(ephemeral_5m_input_tokens=0, ephemeral_1h_input_tokens=0)), cache_creation_input_tokens=0, cache_read_input_tokens=0)</code></li>
+</ul>
+</details>
+</div>
+</div>
+<div id="6542997d" class="cell" data-time_run="2025-12-04T20:15:33.448521+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>c.print_hist()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{'role': 'user', 'content': 'Please view the current directory and tell me what you see'}
+
+Message(content=None, role='assistant', tool_calls=[{'index': 0, 'function': {'arguments': '{"path": "."}', 'name': 'view'}, 'id': 'toolu_01X268BBYX29QtuexnEY8kJy', 'type': 'function'}], function_call=None, provider_specific_fields={'citations': None, 'thinking_blocks': None})
+
+{'tool_call_id': 'toolu_01X268BBYX29QtuexnEY8kJy', 'role': 'tool', 'name': 'view', 'content': 'Directory contents of /app/data/projs/fastshell/nbs:\n/app/data/projs/fastshell/nbs/00_core_dup1.ipynb\n/app/data/projs/fastshell/nbs/styles.css\n/app/data/projs/fastshell/nbs/tmp.txt\n/app/data/projs/fastshell/nbs/_quarto.yml\n/app/data/projs/fastshell/nbs/00_core.ipynb\n/app/data/projs/fastshell/nbs/index.ipynb\n/app/data/projs/fastshell/nbs/nbdev.yml'}
+
+{'role': 'assistant', 'content': 'You have no more tool uses. Please summarize your findings. If you did not complete your goal please tell the user what further work needs to be done so they can choose how best to proceed.'}
+
+Message(content='\n\nI can see the current directory is `/app/data/projs/fastshell/nbs/` and it contains the following files:\n\n1. **00_core_dup1.ipynb** - A Jupyter notebook (appears to be a duplicate of the core notebook)\n2. **styles.css** - A CSS stylesheet file\n3. **tmp.txt** - A temporary text file\n4. **_quarto.yml** - Quarto configuration file\n5. **00_core.ipynb** - A Jupyter notebook (core module)\n6. **index.ipynb** - A Jupyter notebook (likely the index/home page)\n7. **nbdev.yml** - nbdev configuration file\n\nThis appears to be a project directory for a Python package called "fastshell" that uses **nbdev** (a literate programming framework) and **Quarto** for documentation. The notebooks are likely used to generate both the Python code and documentation for the project.', role='assistant', tool_calls=None, function_call=None, provider_specific_fields={'citations': None, 'thinking_blocks': None})
+</code></pre>
+</div>
+</div>
+<div id="dc829871" class="cell" data-time_run="2025-12-04T20:22:05.598173+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>create??</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display cell-output-markdown">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> create(</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>    path: <span class="bu">str</span>, <span class="co"># Path where the new file should be created</span></span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>    file_text: <span class="bu">str</span>, <span class="co"># Content to write to the file</span></span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a>    overwrite:<span class="bu">bool</span><span class="op">=</span><span class="va">False</span> <span class="co"># Whether to overwrite existing files</span></span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">str</span>:</span>
+<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">'Creates a new file with the given content at the specified path'</span></span>
+<span id="cb60-7"><a href="#cb60-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb60-8"><a href="#cb60-8" aria-hidden="true" tabindex="-1"></a>        p <span class="op">=</span> Path(path)</span>
+<span id="cb60-9"><a href="#cb60-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> p.exists():</span>
+<span id="cb60-10"><a href="#cb60-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> overwrite: <span class="cf">return</span> <span class="ss">f'Error: File already exists: </span><span class="sc">{</span>p<span class="sc">}</span><span class="ss">'</span></span>
+<span id="cb60-11"><a href="#cb60-11" aria-hidden="true" tabindex="-1"></a>        p.parent.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb60-12"><a href="#cb60-12" aria-hidden="true" tabindex="-1"></a>        p.write_text(file_text)</span>
+<span id="cb60-13"><a href="#cb60-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="ss">f'Created file </span><span class="sc">{</span>p<span class="sc">}</span><span class="ss">.'</span></span>
+<span id="cb60-14"><a href="#cb60-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e: <span class="cf">return</span> <span class="ss">f'Error creating file: </span><span class="sc">{</span><span class="bu">str</span>(e)<span class="sc">}</span><span class="ss">'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>File:</strong> <code>~/.local/lib/python3.12/site-packages/fastcore/tools.py</code></p>
+</div>
+</div>
+<hr>
+<p><a href="https://github.com/AnswerDotAI/fastshell/blob/main/fastshell/core.py#L26" target="_blank" style="float:right; font-size:smaller">source</a></p>
+</section>
+<section id="safe_create" class="level3">
+<h3 class="anchored" data-anchor-id="safe_create">safe_create</h3>
+<blockquote class="blockquote">
+<pre><code> safe_create (path:str, file_text:str, overwrite:bool=False)</code></pre>
+</blockquote>
+<p><em>Creates a new file with the given content at the specified path</em></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th><strong>Type</strong></th>
+<th><strong>Default</strong></th>
+<th><strong>Details</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>path</td>
+<td>str</td>
+<td></td>
+<td>Path where the new file should be created</td>
+</tr>
+<tr class="even">
+<td>file_text</td>
+<td>str</td>
+<td></td>
+<td>Content to write to the file</td>
+</tr>
+<tr class="odd">
+<td>overwrite</td>
+<td>bool</td>
+<td>False</td>
+<td>Whether to overwrite existing files</td>
+</tr>
+<tr class="even">
+<td><strong>Returns</strong></td>
+<td><strong>str</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div id="e21cd8d4" class="cell" data-time_run="2025-12-04T20:24:48.239894+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>safe_create(<span class="st">'tmp.txt'</span>, <span class="st">'goodbye'</span>, overwrite<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>'Created file tmp.txt.'</code></pre>
+</div>
+</div>
+<div id="dd15f0fd" class="cell" data-time_run="2025-12-04T20:25:03.713090+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>view(<span class="st">'tmp.txt'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>'goodbye'</code></pre>
+</div>
+</div>
+<div id="36c0640c" class="cell" data-time_run="2025-12-04T20:26:56.047869+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> Chat(<span class="st">'claude-sonnet-4-5-20250929'</span>, tools<span class="op">=</span>[safe_create, view])<span class="op">;</span> c</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>&lt;lisette.core.Chat at 0x74a48627fad0&gt;</code></pre>
+</div>
+</div>
+<div id="8d655c4a" class="cell" data-time_run="2025-12-04T20:27:37.139383+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>c(<span class="st">'Create and overwrite the existing file called tmp.txt with the text "Hi there!".'</span>, max_steps<span class="op">=</span><span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="1">
+<p>Done! I’ve successfully created (and overwritten if it existed) the file tmp.txt with the text “Hi there!”.</p>
+<details>
+<ul>
+<li>id: <code>chatcmpl-880f3917-f3c7-44ca-bf63-e30ce50099dc</code></li>
+<li>model: <code>claude-sonnet-4-5-20250929</code></li>
+<li>finish_reason: <code>stop</code></li>
+<li>usage: <code>Usage(completion_tokens=30, prompt_tokens=940, total_tokens=970, completion_tokens_details=None, prompt_tokens_details=PromptTokensDetailsWrapper(audio_tokens=None, cached_tokens=0, text_tokens=None, image_tokens=None, cache_creation_tokens=0, cache_creation_token_details=CacheCreationTokenDetails(ephemeral_5m_input_tokens=0, ephemeral_1h_input_tokens=0)), cache_creation_input_tokens=0, cache_read_input_tokens=0)</code></li>
+</ul>
+</details>
+</div>
+</div>
+<div id="2afe59f4" class="cell" data-time_run="2025-12-04T20:28:06.580160+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>view(<span class="st">'tmp.txt'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>'Hi there!'</code></pre>
+</div>
+</div>
+<div id="7cf0bc5d" class="cell" data-time_run="2025-12-04T20:29:40.372221+00:00">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a>c.print_hist()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{'role': 'user', 'content': 'Create and overwrite the existing file called tmp.txt with the text "Hi there!".'}
+
+Message(content='I\'ll create and overwrite the file tmp.txt with the text "Hi there!".', role='assistant', tool_calls=[{'index': 1, 'function': {'arguments': '{"path": "tmp.txt", "file_text": "Hi there!", "overwrite": true}', 'name': 'safe_create'}, 'id': 'toolu_012pkUd1dQ6sTqiVAazTq3yp', 'type': 'function'}], function_call=None, provider_specific_fields={'citations': None, 'thinking_blocks': None})
+
+{'tool_call_id': 'toolu_012pkUd1dQ6sTqiVAazTq3yp', 'role': 'tool', 'name': 'safe_create', 'content': 'Created file tmp.txt.'}
+
+Message(content='Done! I\'ve successfully created (and overwritten if it existed) the file tmp.txt with the text "Hi there!".', role='assistant', tool_calls=None, function_call=None, provider_specific_fields={'citations': None, 'thinking_blocks': None})
+</code></pre>
+</div>
+</div>
+<hr>
+<p><a href="https://github.com/AnswerDotAI/fastshell/blob/main/fastshell/core.py#L39" target="_blank" style="float:right; font-size:smaller">source</a></p>
+</section>
+<section id="main" class="level3">
+<h3 class="anchored" data-anchor-id="main">main</h3>
+<blockquote class="blockquote">
+<pre><code> main (query:str)</code></pre>
+</blockquote>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th><strong>Type</strong></th>
+<th><strong>Details</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>query</td>
+<td>str</td>
+<td>Query to give to the AI</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/AnswerDotAI\.github\.io\/fastshell");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/AnswerDotAI/fastshell/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
